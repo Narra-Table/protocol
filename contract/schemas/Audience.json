@@ -93,71 +93,6 @@
       ],
       "type": "object"
     },
-    "Block": {
-      "additionalProperties": false,
-      "properties": {
-        "children": {
-          "items": {
-            "oneOf": [
-              {
-                "additionalProperties": false,
-                "properties": {
-                  "text": {
-                    "minLength": 1,
-                    "type": "string"
-                  },
-                  "type": {
-                    "enum": [
-                      "text"
-                    ],
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "type",
-                  "text"
-                ],
-                "type": "object"
-              },
-              {
-                "additionalProperties": false,
-                "properties": {
-                  "targetId": {
-                    "type": "string"
-                  },
-                  "type": {
-                    "enum": [
-                      "mention"
-                    ],
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "type",
-                  "targetId"
-                ],
-                "type": "object"
-              }
-            ]
-          },
-          "type": [
-            "array",
-            "null"
-          ]
-        },
-        "type": {
-          "enum": [
-            "paragraph"
-          ],
-          "type": "string"
-        }
-      },
-      "required": [
-        "type",
-        "children"
-      ],
-      "type": "object"
-    },
     "BridgeContext": {
       "additionalProperties": false,
       "properties": {
@@ -306,6 +241,15 @@
             "null"
           ]
         },
+        "removedCharacterIds": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
         "removedMessageIds": {
           "items": {
             "type": "string"
@@ -319,7 +263,8 @@
       "required": [
         "messages",
         "removedMessageIds",
-        "characters"
+        "characters",
+        "removedCharacterIds"
       ],
       "type": "object"
     },
@@ -673,7 +618,250 @@
         },
         "blocks": {
           "items": {
-            "$ref": "#/$defs/Block"
+            "oneOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "children": {
+                    "items": {
+                      "oneOf": [
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "marks": {
+                              "items": {
+                                "oneOf": [
+                                  {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "type": {
+                                        "enum": [
+                                          "bold",
+                                          "italic",
+                                          "underline",
+                                          "strike"
+                                        ],
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "type"
+                                    ],
+                                    "type": "object"
+                                  },
+                                  {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "type": {
+                                        "enum": [
+                                          "color",
+                                          "background",
+                                          "ruby"
+                                        ],
+                                        "type": "string"
+                                      },
+                                      "value": {
+                                        "minLength": 1,
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "type",
+                                      "value"
+                                    ],
+                                    "type": "object"
+                                  }
+                                ]
+                              },
+                              "type": [
+                                "array",
+                                "null"
+                              ]
+                            },
+                            "text": {
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "type": {
+                              "enum": [
+                                "text"
+                              ],
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "text"
+                          ],
+                          "type": "object"
+                        },
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "targetId": {
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "type": {
+                              "enum": [
+                                "mention"
+                              ],
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "targetId"
+                          ],
+                          "type": "object"
+                        }
+                      ]
+                    },
+                    "type": [
+                      "array",
+                      "null"
+                    ]
+                  },
+                  "type": {
+                    "enum": [
+                      "paragraph"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "children"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "alt": {
+                    "type": "string"
+                  },
+                  "source": {
+                    "oneOf": [
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "assetId": {
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "kind": {
+                            "enum": [
+                              "asset"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "assetId"
+                        ],
+                        "type": "object"
+                      },
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "kind": {
+                            "enum": [
+                              "external"
+                            ],
+                            "type": "string"
+                          },
+                          "url": {
+                            "minLength": 1,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "url"
+                        ],
+                        "type": "object"
+                      }
+                    ]
+                  },
+                  "type": {
+                    "enum": [
+                      "image"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "source"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "source": {
+                    "oneOf": [
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "assetId": {
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "kind": {
+                            "enum": [
+                              "asset"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "assetId"
+                        ],
+                        "type": "object"
+                      },
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "kind": {
+                            "enum": [
+                              "external"
+                            ],
+                            "type": "string"
+                          },
+                          "url": {
+                            "minLength": 1,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "url"
+                        ],
+                        "type": "object"
+                      }
+                    ]
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "enum": [
+                      "audio"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "source"
+                ],
+                "type": "object"
+              }
+            ]
           },
           "type": [
             "array",
@@ -697,6 +885,9 @@
         },
         "messageId": {
           "type": "string"
+        },
+        "quote": {
+          "$ref": "#/$defs/QuoteView"
         },
         "revision": {
           "type": "string"
@@ -805,7 +996,250 @@
         },
         "blocks": {
           "items": {
-            "$ref": "#/$defs/Block"
+            "oneOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "children": {
+                    "items": {
+                      "oneOf": [
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "marks": {
+                              "items": {
+                                "oneOf": [
+                                  {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "type": {
+                                        "enum": [
+                                          "bold",
+                                          "italic",
+                                          "underline",
+                                          "strike"
+                                        ],
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "type"
+                                    ],
+                                    "type": "object"
+                                  },
+                                  {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "type": {
+                                        "enum": [
+                                          "color",
+                                          "background",
+                                          "ruby"
+                                        ],
+                                        "type": "string"
+                                      },
+                                      "value": {
+                                        "minLength": 1,
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "type",
+                                      "value"
+                                    ],
+                                    "type": "object"
+                                  }
+                                ]
+                              },
+                              "type": [
+                                "array",
+                                "null"
+                              ]
+                            },
+                            "text": {
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "type": {
+                              "enum": [
+                                "text"
+                              ],
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "text"
+                          ],
+                          "type": "object"
+                        },
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "targetId": {
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "type": {
+                              "enum": [
+                                "mention"
+                              ],
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "targetId"
+                          ],
+                          "type": "object"
+                        }
+                      ]
+                    },
+                    "type": [
+                      "array",
+                      "null"
+                    ]
+                  },
+                  "type": {
+                    "enum": [
+                      "paragraph"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "children"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "alt": {
+                    "type": "string"
+                  },
+                  "source": {
+                    "oneOf": [
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "assetId": {
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "kind": {
+                            "enum": [
+                              "asset"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "assetId"
+                        ],
+                        "type": "object"
+                      },
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "kind": {
+                            "enum": [
+                              "external"
+                            ],
+                            "type": "string"
+                          },
+                          "url": {
+                            "minLength": 1,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "url"
+                        ],
+                        "type": "object"
+                      }
+                    ]
+                  },
+                  "type": {
+                    "enum": [
+                      "image"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "source"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "source": {
+                    "oneOf": [
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "assetId": {
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "kind": {
+                            "enum": [
+                              "asset"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "assetId"
+                        ],
+                        "type": "object"
+                      },
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "kind": {
+                            "enum": [
+                              "external"
+                            ],
+                            "type": "string"
+                          },
+                          "url": {
+                            "minLength": 1,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "url"
+                        ],
+                        "type": "object"
+                      }
+                    ]
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "enum": [
+                      "audio"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "source"
+                ],
+                "type": "object"
+              }
+            ]
           },
           "type": [
             "array",
@@ -822,6 +1256,50 @@
             {
               "additionalProperties": false,
               "properties": {
+                "avatarMedia": {
+                  "oneOf": [
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "assetId": {
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "kind": {
+                          "enum": [
+                            "asset"
+                          ],
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "assetId"
+                      ],
+                      "type": "object"
+                    },
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "kind": {
+                          "enum": [
+                            "external"
+                          ],
+                          "type": "string"
+                        },
+                        "url": {
+                          "minLength": 1,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "url"
+                      ],
+                      "type": "object"
+                    }
+                  ]
+                },
                 "avatarOverride": {
                   "type": "string"
                 },
@@ -843,6 +1321,50 @@
             {
               "additionalProperties": false,
               "properties": {
+                "avatarMedia": {
+                  "oneOf": [
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "assetId": {
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "kind": {
+                          "enum": [
+                            "asset"
+                          ],
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "assetId"
+                      ],
+                      "type": "object"
+                    },
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "kind": {
+                          "enum": [
+                            "external"
+                          ],
+                          "type": "string"
+                        },
+                        "url": {
+                          "minLength": 1,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "url"
+                      ],
+                      "type": "object"
+                    }
+                  ]
+                },
                 "avatarOverride": {
                   "type": "string"
                 },
@@ -866,6 +1388,9 @@
               "type": "object"
             }
           ]
+        },
+        "quoteMessageId": {
+          "type": "string"
         },
         "roomId": {
           "type": "string"
@@ -909,6 +1434,28 @@
       "required": [
         "name",
         "input"
+      ],
+      "type": "object"
+    },
+    "QuoteView": {
+      "additionalProperties": false,
+      "properties": {
+        "available": {
+          "type": "boolean"
+        },
+        "messageId": {
+          "type": "string"
+        },
+        "previewText": {
+          "type": "string"
+        },
+        "senderSnapshot": {
+          "$ref": "#/$defs/SenderSnapshot"
+        }
+      },
+      "required": [
+        "messageId",
+        "available"
       ],
       "type": "object"
     },
@@ -1054,6 +1601,12 @@
     "RoomCharacter": {
       "additionalProperties": false,
       "properties": {
+        "canAct": {
+          "type": "boolean"
+        },
+        "canPresent": {
+          "type": "boolean"
+        },
         "data": {},
         "presentation": {
           "$ref": "#/$defs/SenderSnapshot"
@@ -1089,7 +1642,9 @@
         "presentation",
         "ruleId",
         "schemaVersion",
-        "data"
+        "data",
+        "canPresent",
+        "canAct"
       ],
       "type": "object"
     },
@@ -1126,6 +1681,50 @@
       "properties": {
         "avatar": {
           "type": "string"
+        },
+        "avatarMedia": {
+          "oneOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "assetId": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "kind": {
+                  "enum": [
+                    "asset"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "kind",
+                "assetId"
+              ],
+              "type": "object"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "external"
+                  ],
+                  "type": "string"
+                },
+                "url": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "kind",
+                "url"
+              ],
+              "type": "object"
+            }
+          ]
         },
         "name": {
           "type": "string"
