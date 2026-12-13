@@ -3,18 +3,39 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 import openapiTS, { astToString } from 'openapi-typescript';
+import ts from 'typescript';
 import { contractDir, listFiles, readJSON, root, verifyBundle } from './contract.mjs';
 
 const typeName = (ref) => ref.slice(ref.lastIndexOf('/') + 1);
 const ident = /^[A-Za-z_$][\w$]*$/;
 const key = (k) => (ident.test(k) ? k : JSON.stringify(k));
 
+const typeRef = (name) => ts.factory.createTypeReferenceNode(name);
+const binaryResponse = typeRef('Blob');
+const binaryRequest = ts.factory.createUnionTypeNode([
+  typeRef('Blob'),
+  typeRef('ArrayBuffer'),
+  typeRef('Uint8Array'),
+]);
+
+function transformHttpSchema(schemaObject, metadata) {
+  if (schemaObject.type === 'string' && schemaObject.format === 'binary') {
+    return metadata.path?.includes('/responses/') ? binaryResponse : binaryRequest;
+  }
+}
+
 // Standalone value schemas (schemas/<Name>.json with a root allOf) such as Audience.
 function standalone() {
   const out = {};
-  for (const file of listFiles(join(contractDir, 'schemas'))) {
-    const doc = readJSON(join(contractDir, 'schemas'), file);
-    if (doc.allOf) out[file.replace(/\.json$/, '')] = doc.allOf[0];
+  const schemasDir = join(contractDir, 'schemas');
+  for (const file of listFiles(schemasDir)) {
+    const doc = readJSON(schemasDir, file);
+    if (doc.allOf) {
+      if (!Array.isArray(doc.allOf) || doc.allOf.length !== 1) {
+        throw new Error(`schemas/${file}: expected allOf of length 1, got ${doc.allOf?.length}`);
+      }
+      out[file.replace(/\.json$/, '')] = doc.allOf[0];
+    }
   }
   return out;
 }
@@ -48,6 +69,13 @@ function aliases(http, wire, realtime, plugin) {
   const lines = [];
   const httpNames = Object.keys(http.components.schemas).sort();
   const wireNames = Object.keys(wire.components.schemas).filter((n) => !httpNames.includes(n)).sort();
+  const exported = new Set([...httpNames, ...wireNames]);
+  for (const file of listFiles(join(contractDir, 'schemas'))) {
+    const name = file.replace(/\.json$/, '');
+    if (!exported.has(name)) {
+      throw new Error(`schemas/${file} is missing from exported HTTP and wire schemas`);
+    }
+  }
   lines.push(`import type { components as HttpComponents, operations, paths } from './http';`);
   lines.push(`import type { components as WireComponents } from './wire';`);
   lines.push('', 'export type { operations, paths };');
@@ -93,7 +121,7 @@ export async function generate() {
     `// backendCommit ${source.backendCommit} contractHash ${source.contractHash}\n\n`;
   const options = { alphabetize: true, rootTypes: false };
   return {
-    'generated/http.d.ts': banner + astToString(await openapiTS(http, options)),
+    'generated/http.d.ts': banner + astToString(await openapiTS(http, { ...options, transform: transformHttpSchema })),
     'generated/wire.d.ts': banner + astToString(await openapiTS(wire, options)),
     'generated/index.d.ts': banner + aliases(http, wire, realtime, plugin),
   };

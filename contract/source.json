@@ -1,22 +1,28 @@
 {
-  "backendCommit": "dded063bb9fc438847fb40862dc3ba4e7e6d27b9",
+  "backendCommit": "6118dd03bc878c509648cb3fb353805076dc924c",
   "dirty": false,
   "goVersion": "go1.24.4",
   "contractVersion": "2.0.0-dev",
   "generatorVersion": "1",
-  "contractHash": "d4e74eeda56be1e2c37219209f57977837f63f49eddba0b5d98aaeda31492898",
+  "contractHash": "36ca49a6fa50db19883faaa291689281f5a5a5fede376f5d0931ebf58d8f3aab",
   "capabilities": [
     "auth.sessions",
     "spaces.invites",
+    "spaces.members",
     "rooms.memberships",
     "chat.text",
+    "chat.marks",
     "chat.mentions",
+    "chat.quotes",
+    "chat.media",
     "chat.edit-delete",
     "audience.room-kp-members",
     "sync.snapshot-batch-resync",
     "plugin.go-js",
     "plugin.local-test",
     "characters.independent-copies",
+    "characters.manage",
+    "media.upload",
     "invocations.durable"
   ]
 }
