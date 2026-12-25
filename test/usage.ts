@@ -3,20 +3,30 @@ import type {
   Asset,
   Audience,
   Block,
+  BridgeContext,
   Character,
   ClientFrame,
   CpiMethods,
   Inline,
   Mark,
+  MarkRoomRead,
   MediaSource,
   Member,
   Message,
+  MessageSearchResult,
   MessageSubmit,
   Ok,
+  PresenceStateFrame,
+  PresenceUpdateFrame,
   QuoteView,
+  ReorderMessages,
+  ReorderMessagesResult,
+  Room,
+  RoomReadResult,
   ServerFrame,
   ServerFrames,
   UpdateCharacter,
+  UpdateMessage,
   paths,
 } from '../index';
 
@@ -77,8 +87,37 @@ export const quotes: QuoteView[] = [
 export const member: Member = {
   userId: 'u1',
   name: 'Alice',
+  role: 'member',
   joined: true,
   isOwner: false,
+};
+
+export const editPresentationOnly: UpdateMessage = {
+  expectedRevision: '1',
+  presentation: { kind: 'mask', maskId: 'mask-1', avatarId: 'av-1' },
+};
+
+export const presenceUpdate: PresenceUpdateFrame = {
+  type: 'presence.update',
+  roomId: 'r1',
+  status: 'input',
+  windowId: 'w1',
+};
+
+export const presenceState: PresenceStateFrame = {
+  type: 'presence.state',
+  roomId: 'r1',
+  members: [{ userId: 'u1', status: 'input' }],
+};
+
+export const reorderReq: ReorderMessages = {
+  messageIds: ['m2'],
+  beforeMessageId: 'm1',
+  expectedOrderRevision: '1',
+};
+
+export const readReq: MarkRoomRead = {
+  upToMessageId: 'm2',
 };
 
 export const updateCharacter: UpdateCharacter = {
@@ -155,5 +194,12 @@ export const checks = [
   assert<Equal<SpaceMembersGet['parameters']['path'], { spaceId: string }>>(),
   assert<Equal<SpaceMembersGet['responses'][200]['content']['application/json'], Member[] | null>>(),
   assert<Equal<ServerFrames['sync.heartbeat']['type'], 'sync.heartbeat'>>(),
+  assert<Equal<ServerFrames['presence.state']['type'], 'presence.state'>>(),
   assert<Equal<CpiMethods['roll']['output'], number>>(),
+  assert<Equal<paths['/api/v2/rooms/{roomId}/messages/reorder']['post']['responses'][200]['content']['application/json'], ReorderMessagesResult>>(),
+  assert<Equal<paths['/api/v2/rooms/{roomId}/messages/search']['get']['responses'][200]['content']['application/json'], MessageSearchResult>>(),
+  assert<Equal<paths['/api/v2/rooms/{roomId}/read']['post']['responses'][200]['content']['application/json'], RoomReadResult>>(),
+  assert<Equal<paths['/api/v2/rooms/{roomId}/window-context']['get']['responses'][200]['content']['application/json'], BridgeContext>>(),
+  assert<Equal<Room['unreadCount'], number>>(),
+  assert<Equal<Room['orderRevision'], string>>(),
 ];

@@ -1,0 +1,5019 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "components": {
+    "schemas": {
+      "Action": {
+        "additionalProperties": false,
+        "properties": {
+          "describe": {
+            "type": "string"
+          },
+          "handler": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "requiresLog": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name",
+          "handler",
+          "requiresLog",
+          "describe"
+        ],
+        "type": "object"
+      },
+      "ArchiveSpace": {
+        "additionalProperties": false,
+        "properties": {
+          "archived": {
+            "type": "boolean"
+          },
+          "unveil": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "archived"
+        ],
+        "type": "object"
+      },
+      "Asset": {
+        "additionalProperties": false,
+        "properties": {
+          "assetId": {
+            "type": "string"
+          },
+          "mimeType": {
+            "type": "string"
+          },
+          "size": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "assetId",
+          "mimeType",
+          "size"
+        ],
+        "type": "object"
+      },
+      "Avatar": {
+        "additionalProperties": false,
+        "properties": {
+          "avatarId": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "maskId": {
+            "type": "string"
+          },
+          "sortOrder": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "source": {
+            "oneOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "assetId": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "kind": {
+                    "enum": [
+                      "asset"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "assetId"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "external"
+                    ],
+                    "type": "string"
+                  },
+                  "url": {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "url"
+                ],
+                "type": "object"
+              }
+            ]
+          }
+        },
+        "required": [
+          "avatarId",
+          "maskId",
+          "label",
+          "source",
+          "sortOrder",
+          "createdAt"
+        ],
+        "type": "object"
+      },
+      "BindMaskCharacter": {
+        "additionalProperties": false,
+        "properties": {
+          "characterId": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "isDefault": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "characterId"
+        ],
+        "type": "object"
+      },
+      "BindRoomMaskCharacter": {
+        "additionalProperties": false,
+        "properties": {
+          "roomCharacterId": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "setActive": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "roomCharacterId"
+        ],
+        "type": "object"
+      },
+      "BridgeContext": {
+        "additionalProperties": false,
+        "properties": {
+          "plugin": {
+            "$ref": "#/components/schemas/Manifest"
+          },
+          "roomId": {
+            "type": "string"
+          },
+          "view": {
+            "$ref": "#/components/schemas/RoomView"
+          },
+          "viewerUserId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "roomId",
+          "viewerUserId",
+          "plugin",
+          "view"
+        ],
+        "type": "object"
+      },
+      "Capabilities": {
+        "additionalProperties": false,
+        "properties": {
+          "bridgeMethods": {
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "features": {
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "limits": {
+            "additionalProperties": {
+              "format": "int64",
+              "type": "integer"
+            },
+            "type": "object"
+          },
+          "plugins": {
+            "items": {
+              "$ref": "#/components/schemas/Manifest"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "bridgeMethods",
+          "version",
+          "features",
+          "plugins",
+          "limits"
+        ],
+        "type": "object"
+      },
+      "ChangePassword": {
+        "additionalProperties": false,
+        "properties": {
+          "newPassword": {
+            "maxLength": 72,
+            "minLength": 8,
+            "type": "string"
+          },
+          "oldPassword": {
+            "maxLength": 72,
+            "minLength": 1,
+            "type": "string"
+          },
+          "revokeOtherSessions": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "oldPassword",
+          "newPassword"
+        ],
+        "type": "object"
+      },
+      "Character": {
+        "additionalProperties": false,
+        "properties": {
+          "characterId": {
+            "type": "string"
+          },
+          "data": {},
+          "kind": {
+            "enum": [
+              "character",
+              "dicemaid"
+            ],
+            "type": "string"
+          },
+          "presentation": {
+            "$ref": "#/components/schemas/SenderSnapshot"
+          },
+          "revision": {
+            "type": "string"
+          },
+          "ruleId": {
+            "type": "string"
+          },
+          "schemaVersion": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "characterId",
+          "kind",
+          "revision",
+          "presentation",
+          "ruleId",
+          "schemaVersion",
+          "data"
+        ],
+        "type": "object"
+      },
+      "CharacterInput": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {},
+          "kind": {
+            "enum": [
+              "character",
+              "dicemaid"
+            ],
+            "type": "string"
+          },
+          "presentation": {
+            "$ref": "#/components/schemas/SenderSnapshot"
+          },
+          "ruleId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "presentation",
+          "ruleId",
+          "data"
+        ],
+        "type": "object"
+      },
+      "ChatCommandSubmit": {
+        "additionalProperties": false,
+        "properties": {
+          "audience": {
+            "oneOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "room"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "kp"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "members"
+                    ],
+                    "type": "string"
+                  },
+                  "memberIds": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "memberIds"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "clientOperationId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          },
+          "expectedPluginDigest": {
+            "type": "string"
+          },
+          "roomId": {
+            "type": "string"
+          },
+          "structuredInput": {},
+          "targetAction": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "clientOperationId",
+          "roomId",
+          "targetAction",
+          "structuredInput"
+        ],
+        "type": "object"
+      },
+      "ClueFolder": {
+        "additionalProperties": false,
+        "properties": {
+          "clues": {
+            "items": {
+              "$ref": "#/components/schemas/SavedClue"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "folderId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "sortOrder": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "spaceId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "folderId",
+          "spaceId",
+          "name",
+          "sortOrder",
+          "createdAt",
+          "clues"
+        ],
+        "type": "object"
+      },
+      "CommandMeta": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "aliases": {
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "examples": {
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "usage": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "CopywritingKeySpec": {
+        "additionalProperties": false,
+        "properties": {
+          "defaultLines": {
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "label"
+        ],
+        "type": "object"
+      },
+      "CreateClueFolder": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "maxLength": 80,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "CreateMask": {
+        "additionalProperties": false,
+        "properties": {
+          "avatars": {
+            "items": {
+              "$ref": "#/components/schemas/MaskAvatarInput"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "name": {
+            "maxLength": 80,
+            "minLength": 1,
+            "type": "string"
+          },
+          "preferredBotMaskId": {
+            "maxLength": 128,
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "CreateRoom": {
+        "additionalProperties": false,
+        "properties": {
+          "avatarMedia": {
+            "oneOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "assetId": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "kind": {
+                    "enum": [
+                      "asset"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "assetId"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "external"
+                    ],
+                    "type": "string"
+                  },
+                  "url": {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "url"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "description": {
+            "maxLength": 1000,
+            "type": "string"
+          },
+          "memberUserIds": {
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "name": {
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          },
+          "visibility": {
+            "enum": [
+              "space",
+              "private"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "CreateSavedClue": {
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "maxLength": 8000,
+            "type": "string"
+          },
+          "folderId": {
+            "type": "string"
+          },
+          "imageMedia": {
+            "oneOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "assetId": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "kind": {
+                    "enum": [
+                      "asset"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "assetId"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "external"
+                    ],
+                    "type": "string"
+                  },
+                  "url": {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "url"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "note": {
+            "maxLength": 4000,
+            "type": "string"
+          },
+          "sourceClueId": {
+            "type": "string"
+          },
+          "sourceMessageId": {
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 160,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "type": "object"
+      },
+      "CreateSpace": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          },
+          "pluginId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "CreateSpaceClue": {
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "maxLength": 8000,
+            "type": "string"
+          },
+          "imageMedia": {
+            "oneOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "assetId": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "kind": {
+                    "enum": [
+                      "asset"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "assetId"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "external"
+                    ],
+                    "type": "string"
+                  },
+                  "url": {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "url"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "kpNote": {
+            "maxLength": 4000,
+            "type": "string"
+          },
+          "revealed": {
+            "type": "boolean"
+          },
+          "roomId": {
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 160,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "type": "object"
+      },
+      "DeleteMessage": {
+        "additionalProperties": false,
+        "properties": {
+          "expectedRevision": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "expectedRevision"
+        ],
+        "type": "object"
+      },
+      "ErrorResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object"
+      },
+      "ImportCharacter": {
+        "additionalProperties": false,
+        "properties": {
+          "characterId": {
+            "type": "string"
+          },
+          "clientOperationId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "characterId",
+          "clientOperationId"
+        ],
+        "type": "object"
+      },
+      "InviteInput": {
+        "additionalProperties": false,
+        "properties": {
+          "defaultRole": {
+            "enum": [
+              "member",
+              "observer"
+            ],
+            "type": "string"
+          },
+          "expiresInSeconds": {
+            "format": "int64",
+            "maximum": 604800,
+            "minimum": 60,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "expiresInSeconds"
+        ],
+        "type": "object"
+      },
+      "InviteSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "createdBy": {
+            "type": "string"
+          },
+          "defaultRole": {
+            "type": "string"
+          },
+          "expiresAt": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "inviteId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "inviteId",
+          "defaultRole",
+          "expiresAt",
+          "createdBy"
+        ],
+        "type": "object"
+      },
+      "InviteView": {
+        "additionalProperties": false,
+        "properties": {
+          "defaultRole": {
+            "type": "string"
+          },
+          "expiresAt": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "inviteId": {
+            "type": "string"
+          },
+          "inviteToken": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "inviteId",
+          "inviteToken",
+          "defaultRole",
+          "expiresAt"
+        ],
+        "type": "object"
+      },
+      "InvocationStatusView": {
+        "additionalProperties": false,
+        "properties": {
+          "invocationId": {
+            "type": "string"
+          },
+          "safeReason": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "queued",
+              "running",
+              "completed",
+              "failed"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "invocationId",
+          "status"
+        ],
+        "type": "object"
+      },
+      "Listener": {
+        "additionalProperties": false,
+        "properties": {
+          "event": {
+            "type": "string"
+          },
+          "handler": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "event",
+          "handler"
+        ],
+        "type": "object"
+      },
+      "Login": {
+        "additionalProperties": false,
+        "properties": {
+          "password": {
+            "type": "string"
+          },
+          "username": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "username",
+          "password"
+        ],
+        "type": "object"
+      },
+      "Manifest": {
+        "additionalProperties": false,
+        "properties": {
+          "actions": {
+            "items": {
+              "$ref": "#/components/schemas/Action"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "capabilities": {
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "commands": {
+            "items": {
+              "$ref": "#/components/schemas/CommandMeta"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "contentDigest": {
+            "type": "string"
+          },
+          "contractVersion": {
+            "type": "string"
+          },
+          "copywritingKeys": {
+            "items": {
+              "$ref": "#/components/schemas/CopywritingKeySpec"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "dependencies": {
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "entry": {
+            "type": "string"
+          },
+          "implementationVersion": {
+            "type": "string"
+          },
+          "listeners": {
+            "items": {
+              "$ref": "#/components/schemas/Listener"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "pluginId": {
+            "type": "string"
+          },
+          "queries": {
+            "items": {
+              "$ref": "#/components/schemas/Query"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "schemaVersion": {
+            "type": "string"
+          },
+          "windows": {
+            "items": {
+              "$ref": "#/components/schemas/Window"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "pluginId",
+          "implementationVersion",
+          "contractVersion",
+          "schemaVersion",
+          "capabilities",
+          "actions",
+          "queries",
+          "windows",
+          "dependencies",
+          "contentDigest",
+          "entry"
+        ],
+        "type": "object"
+      },
+      "MarkRoomRead": {
+        "additionalProperties": false,
+        "properties": {
+          "upToMessageId": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Mask": {
+        "additionalProperties": false,
+        "properties": {
+          "avatars": {
+            "items": {
+              "$ref": "#/components/schemas/Avatar"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "characters": {
+            "items": {
+              "$ref": "#/components/schemas/MaskCharacterSummary"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "defaultAvatarId": {
+            "type": "string"
+          },
+          "isOwner": {
+            "type": "boolean"
+          },
+          "kind": {
+            "enum": [
+              "self",
+              "role"
+            ],
+            "type": "string"
+          },
+          "maskId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "preferredBotMaskId": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "maskId",
+          "kind",
+          "name",
+          "revision",
+          "createdAt",
+          "avatars",
+          "characters",
+          "isOwner"
+        ],
+        "type": "object"
+      },
+      "MaskAvatarInput": {
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "maxLength": 64,
+            "type": "string"
+          },
+          "sortOrder": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "source": {
+            "oneOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "assetId": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "kind": {
+                    "enum": [
+                      "asset"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "assetId"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "external"
+                    ],
+                    "type": "string"
+                  },
+                  "url": {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "url"
+                ],
+                "type": "object"
+              }
+            ]
+          }
+        },
+        "required": [
+          "source"
+        ],
+        "type": "object"
+      },
+      "MaskCharacterSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "characterId": {
+            "type": "string"
+          },
+          "isDefault": {
+            "type": "boolean"
+          },
+          "kind": {
+            "enum": [
+              "character",
+              "dicemaid"
+            ],
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "ruleId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "characterId",
+          "ruleId",
+          "kind",
+          "name",
+          "isDefault"
+        ],
+        "type": "object"
+      },
+      "Member": {
+        "additionalProperties": false,
+        "properties": {
+          "avatarMedia": {
+            "oneOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "assetId": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "kind": {
+                    "enum": [
+                      "asset"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "assetId"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "external"
+                    ],
+                    "type": "string"
+                  },
+                  "url": {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "url"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "isOwner": {
+            "type": "boolean"
+          },
+          "joined": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "userId",
+          "name",
+          "role",
+          "isOwner",
+          "joined"
+        ],
+        "type": "object"
+      },
+      "Message": {
+        "additionalProperties": false,
+        "properties": {
+          "audience": {
+            "oneOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "room"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "kp"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "members"
+                    ],
+                    "type": "string"
+                  },
+                  "memberIds": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "memberIds"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "blocks": {
+            "items": {
+              "oneOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "children": {
+                      "items": {
+                        "oneOf": [
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "marks": {
+                                "items": {
+                                  "oneOf": [
+                                    {
+                                      "additionalProperties": false,
+                                      "properties": {
+                                        "type": {
+                                          "enum": [
+                                            "bold",
+                                            "italic",
+                                            "underline",
+                                            "strike"
+                                          ],
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "type"
+                                      ],
+                                      "type": "object"
+                                    },
+                                    {
+                                      "additionalProperties": false,
+                                      "properties": {
+                                        "type": {
+                                          "enum": [
+                                            "color",
+                                            "background",
+                                            "ruby"
+                                          ],
+                                          "type": "string"
+                                        },
+                                        "value": {
+                                          "minLength": 1,
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "type",
+                                        "value"
+                                      ],
+                                      "type": "object"
+                                    }
+                                  ]
+                                },
+                                "type": [
+                                  "array",
+                                  "null"
+                                ]
+                              },
+                              "text": {
+                                "minLength": 1,
+                                "type": "string"
+                              },
+                              "type": {
+                                "enum": [
+                                  "text"
+                                ],
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "text"
+                            ],
+                            "type": "object"
+                          },
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "targetId": {
+                                "minLength": 1,
+                                "type": "string"
+                              },
+                              "targetKind": {
+                                "enum": [
+                                  "selfMask",
+                                  "roleMask",
+                                  "account",
+                                  "roomCharacter"
+                                ],
+                                "type": "string"
+                              },
+                              "type": {
+                                "enum": [
+                                  "mention"
+                                ],
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "targetId"
+                            ],
+                            "type": "object"
+                          }
+                        ]
+                      },
+                      "type": [
+                        "array",
+                        "null"
+                      ]
+                    },
+                    "type": {
+                      "enum": [
+                        "paragraph"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "children"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "alt": {
+                      "type": "string"
+                    },
+                    "source": {
+                      "oneOf": [
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "assetId": {
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "kind": {
+                              "enum": [
+                                "asset"
+                              ],
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "kind",
+                            "assetId"
+                          ],
+                          "type": "object"
+                        },
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "kind": {
+                              "enum": [
+                                "external"
+                              ],
+                              "type": "string"
+                            },
+                            "url": {
+                              "minLength": 1,
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "kind",
+                            "url"
+                          ],
+                          "type": "object"
+                        }
+                      ]
+                    },
+                    "type": {
+                      "enum": [
+                        "image"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "source"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "source": {
+                      "oneOf": [
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "assetId": {
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "kind": {
+                              "enum": [
+                                "asset"
+                              ],
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "kind",
+                            "assetId"
+                          ],
+                          "type": "object"
+                        },
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "kind": {
+                              "enum": [
+                                "external"
+                              ],
+                              "type": "string"
+                            },
+                            "url": {
+                              "minLength": 1,
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "kind",
+                            "url"
+                          ],
+                          "type": "object"
+                        }
+                      ]
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "enum": [
+                        "audio"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "source"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "canDelete": {
+            "type": "boolean"
+          },
+          "canEdit": {
+            "type": "boolean"
+          },
+          "canRecall": {
+            "type": "boolean"
+          },
+          "canRestore": {
+            "type": "boolean"
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "editedAt": {
+            "type": "string"
+          },
+          "invocationId": {
+            "type": "string"
+          },
+          "maskId": {
+            "type": "string"
+          },
+          "messageId": {
+            "type": "string"
+          },
+          "position": {
+            "format": "double",
+            "type": "number"
+          },
+          "quote": {
+            "$ref": "#/components/schemas/QuoteView"
+          },
+          "recalled": {
+            "type": "boolean"
+          },
+          "recalledByOwner": {
+            "type": "boolean"
+          },
+          "revision": {
+            "type": "string"
+          },
+          "roomId": {
+            "type": "string"
+          },
+          "senderSnapshot": {
+            "$ref": "#/components/schemas/SenderSnapshot"
+          },
+          "source": {
+            "enum": [
+              "user",
+              "command",
+              "result"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "messageId",
+          "roomId",
+          "revision",
+          "senderSnapshot",
+          "blocks",
+          "audience",
+          "createdAt",
+          "canEdit",
+          "canRecall",
+          "canRestore",
+          "canDelete",
+          "source",
+          "position"
+        ],
+        "type": "object"
+      },
+      "MessageSearchResult": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Message"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
+      "MessageSubmit": {
+        "additionalProperties": false,
+        "properties": {
+          "audience": {
+            "oneOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "room"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "kp"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "members"
+                    ],
+                    "type": "string"
+                  },
+                  "memberIds": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "memberIds"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "blocks": {
+            "items": {
+              "oneOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "children": {
+                      "items": {
+                        "oneOf": [
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "marks": {
+                                "items": {
+                                  "oneOf": [
+                                    {
+                                      "additionalProperties": false,
+                                      "properties": {
+                                        "type": {
+                                          "enum": [
+                                            "bold",
+                                            "italic",
+                                            "underline",
+                                            "strike"
+                                          ],
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "type"
+                                      ],
+                                      "type": "object"
+                                    },
+                                    {
+                                      "additionalProperties": false,
+                                      "properties": {
+                                        "type": {
+                                          "enum": [
+                                            "color",
+                                            "background",
+                                            "ruby"
+                                          ],
+                                          "type": "string"
+                                        },
+                                        "value": {
+                                          "minLength": 1,
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "type",
+                                        "value"
+                                      ],
+                                      "type": "object"
+                                    }
+                                  ]
+                                },
+                                "type": [
+                                  "array",
+                                  "null"
+                                ]
+                              },
+                              "text": {
+                                "minLength": 1,
+                                "type": "string"
+                              },
+                              "type": {
+                                "enum": [
+                                  "text"
+                                ],
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "text"
+                            ],
+                            "type": "object"
+                          },
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "targetId": {
+                                "minLength": 1,
+                                "type": "string"
+                              },
+                              "targetKind": {
+                                "enum": [
+                                  "selfMask",
+                                  "roleMask",
+                                  "account",
+                                  "roomCharacter"
+                                ],
+                                "type": "string"
+                              },
+                              "type": {
+                                "enum": [
+                                  "mention"
+                                ],
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "targetId"
+                            ],
+                            "type": "object"
+                          }
+                        ]
+                      },
+                      "type": [
+                        "array",
+                        "null"
+                      ]
+                    },
+                    "type": {
+                      "enum": [
+                        "paragraph"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "children"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "alt": {
+                      "type": "string"
+                    },
+                    "source": {
+                      "oneOf": [
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "assetId": {
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "kind": {
+                              "enum": [
+                                "asset"
+                              ],
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "kind",
+                            "assetId"
+                          ],
+                          "type": "object"
+                        },
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "kind": {
+                              "enum": [
+                                "external"
+                              ],
+                              "type": "string"
+                            },
+                            "url": {
+                              "minLength": 1,
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "kind",
+                            "url"
+                          ],
+                          "type": "object"
+                        }
+                      ]
+                    },
+                    "type": {
+                      "enum": [
+                        "image"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "source"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "source": {
+                      "oneOf": [
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "assetId": {
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "kind": {
+                              "enum": [
+                                "asset"
+                              ],
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "kind",
+                            "assetId"
+                          ],
+                          "type": "object"
+                        },
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "kind": {
+                              "enum": [
+                                "external"
+                              ],
+                              "type": "string"
+                            },
+                            "url": {
+                              "minLength": 1,
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "kind",
+                            "url"
+                          ],
+                          "type": "object"
+                        }
+                      ]
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "enum": [
+                        "audio"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "source"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "clientOperationId": {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string"
+          },
+          "presentation": {
+            "oneOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "avatarMedia": {
+                    "oneOf": [
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "assetId": {
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "kind": {
+                            "enum": [
+                              "asset"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "assetId"
+                        ],
+                        "type": "object"
+                      },
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "kind": {
+                            "enum": [
+                              "external"
+                            ],
+                            "type": "string"
+                          },
+                          "url": {
+                            "minLength": 1,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "url"
+                        ],
+                        "type": "object"
+                      }
+                    ]
+                  },
+                  "avatarOverride": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "enum": [
+                      "account"
+                    ],
+                    "type": "string"
+                  },
+                  "nameOverride": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "avatarMedia": {
+                    "oneOf": [
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "assetId": {
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "kind": {
+                            "enum": [
+                              "asset"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "assetId"
+                        ],
+                        "type": "object"
+                      },
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "kind": {
+                            "enum": [
+                              "external"
+                            ],
+                            "type": "string"
+                          },
+                          "url": {
+                            "minLength": 1,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "url"
+                        ],
+                        "type": "object"
+                      }
+                    ]
+                  },
+                  "avatarOverride": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "enum": [
+                      "roomCharacter"
+                    ],
+                    "type": "string"
+                  },
+                  "nameOverride": {
+                    "type": "string"
+                  },
+                  "roomCharacterId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "roomCharacterId"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "avatarId": {
+                    "type": "string"
+                  },
+                  "avatarMedia": {
+                    "oneOf": [
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "assetId": {
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "kind": {
+                            "enum": [
+                              "asset"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "assetId"
+                        ],
+                        "type": "object"
+                      },
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "kind": {
+                            "enum": [
+                              "external"
+                            ],
+                            "type": "string"
+                          },
+                          "url": {
+                            "minLength": 1,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "url"
+                        ],
+                        "type": "object"
+                      }
+                    ]
+                  },
+                  "avatarOverride": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "enum": [
+                      "mask"
+                    ],
+                    "type": "string"
+                  },
+                  "maskId": {
+                    "type": "string"
+                  },
+                  "nameOverride": {
+                    "type": "string"
+                  },
+                  "roomCharacterId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "maskId"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "quoteMessageId": {
+            "type": "string"
+          },
+          "roomId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "clientOperationId",
+          "roomId",
+          "presentation",
+          "blocks"
+        ],
+        "type": "object"
+      },
+      "NotificationList": {
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/NotificationView"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "unreadCount": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "unreadCount"
+        ],
+        "type": "object"
+      },
+      "NotificationReadResult": {
+        "additionalProperties": false,
+        "properties": {
+          "unreadCount": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "unreadCount"
+        ],
+        "type": "object"
+      },
+      "NotificationView": {
+        "additionalProperties": false,
+        "properties": {
+          "createdAt": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "mention",
+              "whisper"
+            ],
+            "type": "string"
+          },
+          "messageId": {
+            "type": "string"
+          },
+          "notificationId": {
+            "type": "string"
+          },
+          "preview": {
+            "type": "string"
+          },
+          "readAt": {
+            "type": "string"
+          },
+          "roomId": {
+            "type": "string"
+          },
+          "roomName": {
+            "type": "string"
+          },
+          "senderName": {
+            "type": "string"
+          },
+          "spaceId": {
+            "type": "string"
+          },
+          "spaceName": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "notificationId",
+          "kind",
+          "spaceId",
+          "spaceName",
+          "roomId",
+          "roomName",
+          "messageId",
+          "senderName",
+          "preview",
+          "createdAt"
+        ],
+        "type": "object"
+      },
+      "Ok": {
+        "additionalProperties": false,
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "type": "object"
+      },
+      "Page": {
+        "additionalProperties": false,
+        "properties": {
+          "hasMore": {
+            "type": "boolean"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Message"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "nextCursor": {
+            "type": "string"
+          },
+          "orderRevision": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "items",
+          "nextCursor",
+          "hasMore",
+          "orderRevision"
+        ],
+        "type": "object"
+      },
+      "PersonaPreferenceInput": {
+        "additionalProperties": false,
+        "properties": {
+          "tempAvatarId": {
+            "type": "string"
+          },
+          "tempMedia": {
+            "oneOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "assetId": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "kind": {
+                    "enum": [
+                      "asset"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "assetId"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "external"
+                    ],
+                    "type": "string"
+                  },
+                  "url": {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "url"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "tempName": {
+            "maxLength": 80,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "Preference": {
+        "additionalProperties": false,
+        "properties": {
+          "tempAvatarId": {
+            "type": "string"
+          },
+          "tempMedia": {
+            "oneOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "assetId": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "kind": {
+                    "enum": [
+                      "asset"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "assetId"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "external"
+                    ],
+                    "type": "string"
+                  },
+                  "url": {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "url"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "tempName": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "PublishSpaceClue": {
+        "additionalProperties": false,
+        "properties": {
+          "audience": {
+            "oneOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "room"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "kp"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "members"
+                    ],
+                    "type": "string"
+                  },
+                  "memberIds": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "memberIds"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "clientOperationId": {
+            "maxLength": 128,
+            "type": "string"
+          },
+          "presentation": {
+            "oneOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "avatarMedia": {
+                    "oneOf": [
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "assetId": {
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "kind": {
+                            "enum": [
+                              "asset"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "assetId"
+                        ],
+                        "type": "object"
+                      },
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "kind": {
+                            "enum": [
+                              "external"
+                            ],
+                            "type": "string"
+                          },
+                          "url": {
+                            "minLength": 1,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "url"
+                        ],
+                        "type": "object"
+                      }
+                    ]
+                  },
+                  "avatarOverride": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "enum": [
+                      "account"
+                    ],
+                    "type": "string"
+                  },
+                  "nameOverride": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "avatarMedia": {
+                    "oneOf": [
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "assetId": {
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "kind": {
+                            "enum": [
+                              "asset"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "assetId"
+                        ],
+                        "type": "object"
+                      },
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "kind": {
+                            "enum": [
+                              "external"
+                            ],
+                            "type": "string"
+                          },
+                          "url": {
+                            "minLength": 1,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "url"
+                        ],
+                        "type": "object"
+                      }
+                    ]
+                  },
+                  "avatarOverride": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "enum": [
+                      "roomCharacter"
+                    ],
+                    "type": "string"
+                  },
+                  "nameOverride": {
+                    "type": "string"
+                  },
+                  "roomCharacterId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "roomCharacterId"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "avatarId": {
+                    "type": "string"
+                  },
+                  "avatarMedia": {
+                    "oneOf": [
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "assetId": {
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "kind": {
+                            "enum": [
+                              "asset"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "assetId"
+                        ],
+                        "type": "object"
+                      },
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "kind": {
+                            "enum": [
+                              "external"
+                            ],
+                            "type": "string"
+                          },
+                          "url": {
+                            "minLength": 1,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "url"
+                        ],
+                        "type": "object"
+                      }
+                    ]
+                  },
+                  "avatarOverride": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "enum": [
+                      "mask"
+                    ],
+                    "type": "string"
+                  },
+                  "maskId": {
+                    "type": "string"
+                  },
+                  "nameOverride": {
+                    "type": "string"
+                  },
+                  "roomCharacterId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "maskId"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "revealClue": {
+            "type": "boolean"
+          },
+          "roomId": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "roomId"
+        ],
+        "type": "object"
+      },
+      "PublishSpaceClueResult": {
+        "additionalProperties": false,
+        "properties": {
+          "clue": {
+            "$ref": "#/components/schemas/SpaceClue"
+          },
+          "receipt": {
+            "$ref": "#/components/schemas/Receipt"
+          }
+        },
+        "required": [
+          "clue",
+          "receipt"
+        ],
+        "type": "object"
+      },
+      "Query": {
+        "additionalProperties": false,
+        "properties": {
+          "handler": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "handler"
+        ],
+        "type": "object"
+      },
+      "QueryInput": {
+        "additionalProperties": false,
+        "properties": {
+          "expectedPluginDigest": {
+            "type": "string"
+          },
+          "input": {},
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "input"
+        ],
+        "type": "object"
+      },
+      "QuoteView": {
+        "additionalProperties": false,
+        "properties": {
+          "available": {
+            "type": "boolean"
+          },
+          "messageId": {
+            "type": "string"
+          },
+          "previewText": {
+            "type": "string"
+          },
+          "senderSnapshot": {
+            "$ref": "#/components/schemas/SenderSnapshot"
+          }
+        },
+        "required": [
+          "messageId",
+          "available"
+        ],
+        "type": "object"
+      },
+      "RecallMessage": {
+        "additionalProperties": false,
+        "properties": {
+          "expectedRevision": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "expectedRevision"
+        ],
+        "type": "object"
+      },
+      "Receipt": {
+        "additionalProperties": false,
+        "properties": {
+          "clientOperationId": {
+            "type": "string"
+          },
+          "invocationId": {
+            "type": "string"
+          },
+          "messageId": {
+            "type": "string"
+          },
+          "resourceId": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "clientOperationId",
+          "status"
+        ],
+        "type": "object"
+      },
+      "Refresh": {
+        "additionalProperties": false,
+        "properties": {
+          "refreshToken": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "refreshToken"
+        ],
+        "type": "object"
+      },
+      "Register": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "maxLength": 80,
+            "type": "string"
+          },
+          "password": {
+            "maxLength": 72,
+            "minLength": 8,
+            "type": "string"
+          },
+          "username": {
+            "maxLength": 64,
+            "minLength": 3,
+            "type": "string"
+          }
+        },
+        "required": [
+          "username",
+          "password"
+        ],
+        "type": "object"
+      },
+      "ReorderMessages": {
+        "additionalProperties": false,
+        "properties": {
+          "afterMessageId": {
+            "type": "string"
+          },
+          "beforeMessageId": {
+            "type": "string"
+          },
+          "expectedOrderRevision": {
+            "type": "string"
+          },
+          "messageIds": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "messageIds"
+        ],
+        "type": "object"
+      },
+      "ReorderMessagesResult": {
+        "additionalProperties": false,
+        "properties": {
+          "orderRevision": {
+            "type": "string"
+          },
+          "rebalanced": {
+            "type": "boolean"
+          },
+          "roomId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "roomId",
+          "orderRevision",
+          "rebalanced"
+        ],
+        "type": "object"
+      },
+      "RestoreMessage": {
+        "additionalProperties": false,
+        "properties": {
+          "expectedRevision": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "expectedRevision"
+        ],
+        "type": "object"
+      },
+      "Room": {
+        "additionalProperties": false,
+        "properties": {
+          "avatarMedia": {
+            "oneOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "assetId": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "kind": {
+                    "enum": [
+                      "asset"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "assetId"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "external"
+                    ],
+                    "type": "string"
+                  },
+                  "url": {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "url"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "joined": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          },
+          "orderRevision": {
+            "type": "string"
+          },
+          "roomId": {
+            "type": "string"
+          },
+          "spaceId": {
+            "type": "string"
+          },
+          "unreadCount": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "visibility": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "roomId",
+          "spaceId",
+          "name",
+          "description",
+          "visibility",
+          "orderRevision",
+          "unreadCount",
+          "joined"
+        ],
+        "type": "object"
+      },
+      "RoomCharacter": {
+        "additionalProperties": false,
+        "properties": {
+          "canAct": {
+            "type": "boolean"
+          },
+          "canPresent": {
+            "type": "boolean"
+          },
+          "data": {},
+          "kind": {
+            "enum": [
+              "character",
+              "dicemaid"
+            ],
+            "type": "string"
+          },
+          "presentation": {
+            "$ref": "#/components/schemas/SenderSnapshot"
+          },
+          "revision": {
+            "type": "string"
+          },
+          "roomCharacterId": {
+            "type": "string"
+          },
+          "roomId": {
+            "type": "string"
+          },
+          "ruleId": {
+            "type": "string"
+          },
+          "schemaVersion": {
+            "type": "string"
+          },
+          "sourceCharacterId": {
+            "type": "string"
+          },
+          "sourceRevision": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "roomCharacterId",
+          "roomId",
+          "kind",
+          "sourceCharacterId",
+          "sourceRevision",
+          "revision",
+          "presentation",
+          "ruleId",
+          "schemaVersion",
+          "data",
+          "canPresent",
+          "canAct"
+        ],
+        "type": "object"
+      },
+      "RoomMaskCharacterSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "canAct": {
+            "type": "boolean"
+          },
+          "isActive": {
+            "type": "boolean"
+          },
+          "kind": {
+            "enum": [
+              "character",
+              "dicemaid"
+            ],
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "string"
+          },
+          "roomCharacterId": {
+            "type": "string"
+          },
+          "ruleId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "roomCharacterId",
+          "ruleId",
+          "kind",
+          "name",
+          "revision",
+          "isActive",
+          "canAct"
+        ],
+        "type": "object"
+      },
+      "RoomMaskInput": {
+        "additionalProperties": false,
+        "properties": {
+          "importMatchingCharacters": {
+            "type": "boolean"
+          },
+          "maskId": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "maskId"
+        ],
+        "type": "object"
+      },
+      "RoomMaskView": {
+        "additionalProperties": false,
+        "properties": {
+          "activeRoomCharacterId": {
+            "type": "string"
+          },
+          "avatars": {
+            "items": {
+              "$ref": "#/components/schemas/Avatar"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "canUse": {
+            "type": "boolean"
+          },
+          "characters": {
+            "items": {
+              "$ref": "#/components/schemas/RoomMaskCharacterSummary"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "defaultAvatarId": {
+            "type": "string"
+          },
+          "grantedUserIds": {
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "isOwner": {
+            "type": "boolean"
+          },
+          "kind": {
+            "enum": [
+              "self",
+              "role"
+            ],
+            "type": "string"
+          },
+          "maskId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "preference": {
+            "$ref": "#/components/schemas/Preference"
+          },
+          "preferredBotMaskId": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "string"
+          },
+          "selfUserId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "canUse",
+          "characters",
+          "maskId",
+          "kind",
+          "name",
+          "revision",
+          "createdAt",
+          "avatars",
+          "isOwner"
+        ],
+        "type": "object"
+      },
+      "RoomMemberInput": {
+        "additionalProperties": false,
+        "properties": {
+          "userId": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "userId"
+        ],
+        "type": "object"
+      },
+      "RoomReadResult": {
+        "additionalProperties": false,
+        "properties": {
+          "roomId": {
+            "type": "string"
+          },
+          "unreadCount": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "roomId",
+          "unreadCount"
+        ],
+        "type": "object"
+      },
+      "RoomState": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {},
+          "key": {
+            "type": "string"
+          },
+          "namespace": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "string"
+          },
+          "roomId": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string"
+          },
+          "updatedBy": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "roomId",
+          "namespace",
+          "key",
+          "revision",
+          "data",
+          "updatedBy",
+          "updatedAt"
+        ],
+        "type": "object"
+      },
+      "RoomView": {
+        "additionalProperties": false,
+        "properties": {
+          "characters": {
+            "items": {
+              "$ref": "#/components/schemas/RoomCharacter"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "members": {
+            "items": {
+              "$ref": "#/components/schemas/RoomViewMember"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "messages": {
+            "items": {
+              "$ref": "#/components/schemas/Message"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "orderRevision": {
+            "type": "string"
+          },
+          "roomStates": {
+            "items": {
+              "$ref": "#/components/schemas/RoomState"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "orderRevision",
+          "messages",
+          "characters",
+          "members",
+          "roomStates"
+        ],
+        "type": "object"
+      },
+      "RoomViewMember": {
+        "additionalProperties": false,
+        "properties": {
+          "isOwner": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "userId",
+          "name",
+          "role",
+          "isOwner"
+        ],
+        "type": "object"
+      },
+      "SavedClue": {
+        "additionalProperties": false,
+        "properties": {
+          "createdAt": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "folderId": {
+            "type": "string"
+          },
+          "imageMedia": {
+            "oneOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "assetId": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "kind": {
+                    "enum": [
+                      "asset"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "assetId"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "external"
+                    ],
+                    "type": "string"
+                  },
+                  "url": {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "url"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "note": {
+            "type": "string"
+          },
+          "savedClueId": {
+            "type": "string"
+          },
+          "sourceClueId": {
+            "type": "string"
+          },
+          "sourceMessageId": {
+            "type": "string"
+          },
+          "spaceId": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "savedClueId",
+          "folderId",
+          "spaceId",
+          "title",
+          "description",
+          "note",
+          "createdAt",
+          "updatedAt"
+        ],
+        "type": "object"
+      },
+      "SenderSnapshot": {
+        "additionalProperties": false,
+        "properties": {
+          "avatar": {
+            "type": "string"
+          },
+          "avatarMedia": {
+            "oneOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "assetId": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "kind": {
+                    "enum": [
+                      "asset"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "assetId"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "external"
+                    ],
+                    "type": "string"
+                  },
+                  "url": {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "url"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "avatar"
+        ],
+        "type": "object"
+      },
+      "SetRoomMaskActiveCharacter": {
+        "additionalProperties": false,
+        "properties": {
+          "roomCharacterId": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "roomCharacterId"
+        ],
+        "type": "object"
+      },
+      "Space": {
+        "additionalProperties": false,
+        "properties": {
+          "allowCustomBotMask": {
+            "type": "boolean"
+          },
+          "archived": {
+            "type": "boolean"
+          },
+          "archivedAt": {
+            "type": "string"
+          },
+          "botMaskId": {
+            "type": "string"
+          },
+          "coverMedia": {
+            "oneOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "assetId": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "kind": {
+                    "enum": [
+                      "asset"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "assetId"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "external"
+                    ],
+                    "type": "string"
+                  },
+                  "url": {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "url"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "firstRoomId": {
+            "type": "string"
+          },
+          "frozen": {
+            "type": "boolean"
+          },
+          "myRole": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "ownerId": {
+            "type": "string"
+          },
+          "pluginId": {
+            "type": "string"
+          },
+          "pluginVersion": {
+            "type": "string"
+          },
+          "spaceId": {
+            "type": "string"
+          },
+          "unveiledAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "spaceId",
+          "name",
+          "description",
+          "ownerId",
+          "firstRoomId",
+          "pluginId",
+          "pluginVersion",
+          "frozen",
+          "archived",
+          "allowCustomBotMask"
+        ],
+        "type": "object"
+      },
+      "SpaceClue": {
+        "additionalProperties": false,
+        "properties": {
+          "clueId": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "createdBy": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "imageMedia": {
+            "oneOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "assetId": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "kind": {
+                    "enum": [
+                      "asset"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "assetId"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "external"
+                    ],
+                    "type": "string"
+                  },
+                  "url": {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "url"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "kpNote": {
+            "type": "string"
+          },
+          "revealed": {
+            "type": "boolean"
+          },
+          "revealedAt": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "string"
+          },
+          "roomId": {
+            "type": "string"
+          },
+          "spaceId": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "clueId",
+          "spaceId",
+          "title",
+          "description",
+          "revealed",
+          "revision",
+          "createdBy",
+          "createdAt",
+          "updatedAt"
+        ],
+        "type": "object"
+      },
+      "Tokens": {
+        "additionalProperties": false,
+        "properties": {
+          "accessToken": {
+            "type": "string"
+          },
+          "expiresAt": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "refreshToken": {
+            "type": "string"
+          },
+          "user": {
+            "$ref": "#/components/schemas/User"
+          }
+        },
+        "required": [
+          "accessToken",
+          "refreshToken",
+          "expiresAt",
+          "user"
+        ],
+        "type": "object"
+      },
+      "ToolPlugin": {
+        "additionalProperties": false,
+        "properties": {
+          "createdAt": {
+            "type": "string"
+          },
+          "digest": {
+            "type": "string"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "pluginId": {
+            "type": "string"
+          },
+          "spaceId": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "spaceId",
+          "pluginId",
+          "version",
+          "digest",
+          "enabled",
+          "createdAt"
+        ],
+        "type": "object"
+      },
+      "TransferSpace": {
+        "additionalProperties": false,
+        "properties": {
+          "newOwnerUserId": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "newOwnerUserId"
+        ],
+        "type": "object"
+      },
+      "UpdateCharacter": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {},
+          "expectedRevision": {
+            "type": "string"
+          },
+          "presentation": {
+            "$ref": "#/components/schemas/SenderSnapshot"
+          }
+        },
+        "required": [
+          "expectedRevision",
+          "presentation",
+          "data"
+        ],
+        "type": "object"
+      },
+      "UpdateClueFolder": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "maxLength": 80,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "UpdateMask": {
+        "additionalProperties": false,
+        "properties": {
+          "defaultAvatarId": {
+            "type": "string"
+          },
+          "expectedRevision": {
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 80,
+            "minLength": 1,
+            "type": "string"
+          },
+          "preferredBotMaskId": {
+            "maxLength": 128,
+            "type": "string"
+          }
+        },
+        "required": [
+          "expectedRevision"
+        ],
+        "type": "object"
+      },
+      "UpdateMaskAvatar": {
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "maxLength": 64,
+            "type": "string"
+          },
+          "sortOrder": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "source": {
+            "oneOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "assetId": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "kind": {
+                    "enum": [
+                      "asset"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "assetId"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "external"
+                    ],
+                    "type": "string"
+                  },
+                  "url": {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "url"
+                ],
+                "type": "object"
+              }
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "UpdateMe": {
+        "additionalProperties": false,
+        "properties": {
+          "avatarMedia": {
+            "oneOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "assetId": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "kind": {
+                    "enum": [
+                      "asset"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "assetId"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "external"
+                    ],
+                    "type": "string"
+                  },
+                  "url": {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "url"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "clearAvatarMedia": {
+            "type": "boolean"
+          },
+          "name": {
+            "maxLength": 80,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "UpdateMessage": {
+        "additionalProperties": false,
+        "properties": {
+          "blocks": {
+            "items": {
+              "oneOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "children": {
+                      "items": {
+                        "oneOf": [
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "marks": {
+                                "items": {
+                                  "oneOf": [
+                                    {
+                                      "additionalProperties": false,
+                                      "properties": {
+                                        "type": {
+                                          "enum": [
+                                            "bold",
+                                            "italic",
+                                            "underline",
+                                            "strike"
+                                          ],
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "type"
+                                      ],
+                                      "type": "object"
+                                    },
+                                    {
+                                      "additionalProperties": false,
+                                      "properties": {
+                                        "type": {
+                                          "enum": [
+                                            "color",
+                                            "background",
+                                            "ruby"
+                                          ],
+                                          "type": "string"
+                                        },
+                                        "value": {
+                                          "minLength": 1,
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "type",
+                                        "value"
+                                      ],
+                                      "type": "object"
+                                    }
+                                  ]
+                                },
+                                "type": [
+                                  "array",
+                                  "null"
+                                ]
+                              },
+                              "text": {
+                                "minLength": 1,
+                                "type": "string"
+                              },
+                              "type": {
+                                "enum": [
+                                  "text"
+                                ],
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "text"
+                            ],
+                            "type": "object"
+                          },
+                          {
+                            "additionalProperties": false,
+                            "properties": {
+                              "targetId": {
+                                "minLength": 1,
+                                "type": "string"
+                              },
+                              "targetKind": {
+                                "enum": [
+                                  "selfMask",
+                                  "roleMask",
+                                  "account",
+                                  "roomCharacter"
+                                ],
+                                "type": "string"
+                              },
+                              "type": {
+                                "enum": [
+                                  "mention"
+                                ],
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "targetId"
+                            ],
+                            "type": "object"
+                          }
+                        ]
+                      },
+                      "type": [
+                        "array",
+                        "null"
+                      ]
+                    },
+                    "type": {
+                      "enum": [
+                        "paragraph"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "children"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "alt": {
+                      "type": "string"
+                    },
+                    "source": {
+                      "oneOf": [
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "assetId": {
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "kind": {
+                              "enum": [
+                                "asset"
+                              ],
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "kind",
+                            "assetId"
+                          ],
+                          "type": "object"
+                        },
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "kind": {
+                              "enum": [
+                                "external"
+                              ],
+                              "type": "string"
+                            },
+                            "url": {
+                              "minLength": 1,
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "kind",
+                            "url"
+                          ],
+                          "type": "object"
+                        }
+                      ]
+                    },
+                    "type": {
+                      "enum": [
+                        "image"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "source"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "source": {
+                      "oneOf": [
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "assetId": {
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "kind": {
+                              "enum": [
+                                "asset"
+                              ],
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "kind",
+                            "assetId"
+                          ],
+                          "type": "object"
+                        },
+                        {
+                          "additionalProperties": false,
+                          "properties": {
+                            "kind": {
+                              "enum": [
+                                "external"
+                              ],
+                              "type": "string"
+                            },
+                            "url": {
+                              "minLength": 1,
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "kind",
+                            "url"
+                          ],
+                          "type": "object"
+                        }
+                      ]
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "enum": [
+                        "audio"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "source"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "expectedRevision": {
+            "type": "string"
+          },
+          "presentation": {
+            "oneOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "avatarMedia": {
+                    "oneOf": [
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "assetId": {
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "kind": {
+                            "enum": [
+                              "asset"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "assetId"
+                        ],
+                        "type": "object"
+                      },
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "kind": {
+                            "enum": [
+                              "external"
+                            ],
+                            "type": "string"
+                          },
+                          "url": {
+                            "minLength": 1,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "url"
+                        ],
+                        "type": "object"
+                      }
+                    ]
+                  },
+                  "avatarOverride": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "enum": [
+                      "account"
+                    ],
+                    "type": "string"
+                  },
+                  "nameOverride": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "avatarMedia": {
+                    "oneOf": [
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "assetId": {
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "kind": {
+                            "enum": [
+                              "asset"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "assetId"
+                        ],
+                        "type": "object"
+                      },
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "kind": {
+                            "enum": [
+                              "external"
+                            ],
+                            "type": "string"
+                          },
+                          "url": {
+                            "minLength": 1,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "url"
+                        ],
+                        "type": "object"
+                      }
+                    ]
+                  },
+                  "avatarOverride": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "enum": [
+                      "roomCharacter"
+                    ],
+                    "type": "string"
+                  },
+                  "nameOverride": {
+                    "type": "string"
+                  },
+                  "roomCharacterId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "roomCharacterId"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "avatarId": {
+                    "type": "string"
+                  },
+                  "avatarMedia": {
+                    "oneOf": [
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "assetId": {
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "kind": {
+                            "enum": [
+                              "asset"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "assetId"
+                        ],
+                        "type": "object"
+                      },
+                      {
+                        "additionalProperties": false,
+                        "properties": {
+                          "kind": {
+                            "enum": [
+                              "external"
+                            ],
+                            "type": "string"
+                          },
+                          "url": {
+                            "minLength": 1,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "url"
+                        ],
+                        "type": "object"
+                      }
+                    ]
+                  },
+                  "avatarOverride": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "enum": [
+                      "mask"
+                    ],
+                    "type": "string"
+                  },
+                  "maskId": {
+                    "type": "string"
+                  },
+                  "nameOverride": {
+                    "type": "string"
+                  },
+                  "roomCharacterId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "maskId"
+                ],
+                "type": "object"
+              }
+            ]
+          }
+        },
+        "required": [
+          "expectedRevision"
+        ],
+        "type": "object"
+      },
+      "UpdateRoom": {
+        "additionalProperties": false,
+        "properties": {
+          "avatarMedia": {
+            "oneOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "assetId": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "kind": {
+                    "enum": [
+                      "asset"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "assetId"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "external"
+                    ],
+                    "type": "string"
+                  },
+                  "url": {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "url"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "clearAvatarMedia": {
+            "type": "boolean"
+          },
+          "description": {
+            "maxLength": 1000,
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          },
+          "visibility": {
+            "enum": [
+              "space",
+              "private"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "UpdateRoomCharacterPresentation": {
+        "additionalProperties": false,
+        "properties": {
+          "expectedRevision": {
+            "type": "string"
+          },
+          "presentation": {
+            "$ref": "#/components/schemas/SenderSnapshot"
+          }
+        },
+        "required": [
+          "expectedRevision",
+          "presentation"
+        ],
+        "type": "object"
+      },
+      "UpdateRoomState": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {},
+          "expectedRevision": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "type": "object"
+      },
+      "UpdateSavedClue": {
+        "additionalProperties": false,
+        "properties": {
+          "clearImageMedia": {
+            "type": "boolean"
+          },
+          "description": {
+            "maxLength": 8000,
+            "type": "string"
+          },
+          "folderId": {
+            "type": "string"
+          },
+          "imageMedia": {
+            "oneOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "assetId": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "kind": {
+                    "enum": [
+                      "asset"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "assetId"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "external"
+                    ],
+                    "type": "string"
+                  },
+                  "url": {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "url"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "note": {
+            "maxLength": 4000,
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 160,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "UpdateSpace": {
+        "additionalProperties": false,
+        "properties": {
+          "allowCustomBotMask": {
+            "type": "boolean"
+          },
+          "botMaskId": {
+            "maxLength": 128,
+            "type": "string"
+          },
+          "clearCoverMedia": {
+            "type": "boolean"
+          },
+          "coverMedia": {
+            "oneOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "assetId": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "kind": {
+                    "enum": [
+                      "asset"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "assetId"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "external"
+                    ],
+                    "type": "string"
+                  },
+                  "url": {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "url"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "description": {
+            "maxLength": 1000,
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "UpdateSpaceClue": {
+        "additionalProperties": false,
+        "properties": {
+          "clearImageMedia": {
+            "type": "boolean"
+          },
+          "description": {
+            "maxLength": 8000,
+            "type": "string"
+          },
+          "expectedRevision": {
+            "type": "string"
+          },
+          "imageMedia": {
+            "oneOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "assetId": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "kind": {
+                    "enum": [
+                      "asset"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "assetId"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "external"
+                    ],
+                    "type": "string"
+                  },
+                  "url": {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "url"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "kpNote": {
+            "maxLength": 4000,
+            "type": "string"
+          },
+          "revealed": {
+            "type": "boolean"
+          },
+          "roomId": {
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 160,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "expectedRevision"
+        ],
+        "type": "object"
+      },
+      "UpdateSpaceMemberRole": {
+        "additionalProperties": false,
+        "properties": {
+          "role": {
+            "enum": [
+              "member",
+              "observer"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "role"
+        ],
+        "type": "object"
+      },
+      "User": {
+        "additionalProperties": false,
+        "properties": {
+          "avatarMedia": {
+            "oneOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "assetId": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "kind": {
+                    "enum": [
+                      "asset"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "assetId"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "external"
+                    ],
+                    "type": "string"
+                  },
+                  "url": {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "url"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "selfMaskId": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "username": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "userId",
+          "username",
+          "name"
+        ],
+        "type": "object"
+      },
+      "Window": {
+        "additionalProperties": false,
+        "properties": {
+          "entry": {
+            "type": "string"
+          },
+          "windowId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "windowId",
+          "entry"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  "properties": {
+    "label": {
+      "maxLength": 64,
+      "type": "string"
+    },
+    "sortOrder": {
+      "format": "int64",
+      "type": "integer"
+    },
+    "source": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "assetId": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "kind": {
+              "enum": [
+                "asset"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "assetId"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "external"
+              ],
+              "type": "string"
+            },
+            "url": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "url"
+          ],
+          "type": "object"
+        }
+      ]
+    }
+  },
+  "required": [
+    "source"
+  ],
+  "type": "object"
+}
