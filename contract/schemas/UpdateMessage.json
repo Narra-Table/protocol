@@ -1666,6 +1666,9 @@
           "messageId": {
             "type": "string"
           },
+          "ooc": {
+            "type": "boolean"
+          },
           "position": {
             "format": "double",
             "type": "number"
@@ -2056,6 +2059,9 @@
             "maxLength": 128,
             "minLength": 1,
             "type": "string"
+          },
+          "ooc": {
+            "type": "boolean"
           },
           "presentation": {
             "oneOf": [
@@ -4324,6 +4330,9 @@
           "expectedRevision": {
             "type": "string"
           },
+          "ooc": {
+            "type": "boolean"
+          },
           "presentation": {
             "oneOf": [
               {
@@ -5222,6 +5231,9 @@
     },
     "expectedRevision": {
       "type": "string"
+    },
+    "ooc": {
+      "type": "boolean"
     },
     "presentation": {
       "oneOf": [

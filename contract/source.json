@@ -1,10 +1,10 @@
 {
-  "backendCommit": "a7e6ec139bbfd380d1b7b41b4bb394134526fc26",
+  "backendCommit": "c8659b6cfa5adf2594dfa0f6d0cb8eddb382931d",
   "dirty": false,
   "goVersion": "go1.27.5-X:nodwarf5",
   "contractVersion": "2.0.0-dev",
   "generatorVersion": "1",
-  "contractHash": "8ee4d258fecabdba7382bd5d8ef88eb3a647d0350c34a2f122f588eb9e093d2c",
+  "contractHash": "fe3b4db2106ced0c64106d86de520f81fbfebad9a79accfe416d54320bfaa0f6",
   "capabilities": [
     "auth.sessions",
     "account.profile",
