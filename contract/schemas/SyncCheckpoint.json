@@ -2381,6 +2381,23 @@
         "entry": {
           "type": "string"
         },
+        "mode": {
+          "enum": [
+            "iframe",
+            "doormaker"
+          ],
+          "type": "string"
+        },
+        "slot": {
+          "enum": [
+            "room",
+            "characterEditor"
+          ],
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
         "windowId": {
           "type": "string"
         }

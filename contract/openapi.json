@@ -4953,6 +4953,23 @@
           "entry": {
             "type": "string"
           },
+          "mode": {
+            "enum": [
+              "iframe",
+              "doormaker"
+            ],
+            "type": "string"
+          },
+          "slot": {
+            "enum": [
+              "room",
+              "characterEditor"
+            ],
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
           "windowId": {
             "type": "string"
           }
@@ -9357,7 +9374,6 @@
             "explode": false,
             "in": "query",
             "name": "roomId",
-            "required": true,
             "schema": {
               "type": "string"
             }
