@@ -2381,6 +2381,23 @@
         "entry": {
           "type": "string"
         },
+        "mode": {
+          "enum": [
+            "iframe",
+            "doormaker"
+          ],
+          "type": "string"
+        },
+        "slot": {
+          "enum": [
+            "room",
+            "characterEditor"
+          ],
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
         "windowId": {
           "type": "string"
         }
@@ -2953,13 +2970,23 @@
       "windows": [
         {
           "windowId": "sheet",
-          "entry": "window/index.html"
+          "entry": "window/sheet.js",
+          "mode": "doormaker",
+          "slot": "room",
+          "title": "调查员角色卡"
+        },
+        {
+          "windowId": "character-editor",
+          "entry": "window/character-editor.js",
+          "mode": "doormaker",
+          "slot": "characterEditor",
+          "title": "调查员角色卡编辑"
         }
       ],
       "dependencies": [
         "builtin.chat"
       ],
-      "contentDigest": "30159353c3a5830ef8f43c77cb4067ca993b258f824fe8289b69d2600f70f7ec",
+      "contentDigest": "4b3d7ec61cc9d722052e38a6f5ebe0d67200565d791cce24a50c88427412ae00",
       "entry": "plugin.js"
     },
     {
